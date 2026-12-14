@@ -1,0 +1,12 @@
+[Unit]
+Description=TG Channel Research Web Panel
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/opt/tg-channel-research
+EnvironmentFile=/opt/tg-channel-research/.env
+ExecStart=/opt/tg-channel-research/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
