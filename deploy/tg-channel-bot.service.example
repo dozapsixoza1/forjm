@@ -1,0 +1,12 @@
+[Unit]
+Description=TG Channel Research Telegram Bot
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/opt/tg-channel-research
+EnvironmentFile=/opt/tg-channel-research/.env
+ExecStart=/opt/tg-channel-research/.venv/bin/python bot.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
